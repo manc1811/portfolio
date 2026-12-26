@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { useJapanese } from '../language';
 import Denmark from './Denmark';
 import './Journey.css';
 
@@ -17,9 +18,10 @@ const TOKYO = { sky: '#ffd9d8', city: '#db9c9e', tower: '#805f80', clay: '#e5918
 
 const delay = (seconds: number) => ({ animationDelay: `${seconds}s` }) as CSSProperties;
 
-function Scene({ label, children }: { label: string; children: ReactNode }) {
+function Scene({ label, labelJa, children }: { label: string; labelJa: string; children: ReactNode }) {
+  const ja = useJapanese();
   return (
-    <svg className="jy-art" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label}>
+    <svg className="jy-art" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label={ja ? labelJa : label}>
       {children}
     </svg>
   );
@@ -42,7 +44,10 @@ function Kite({ x, y, fill, wait }: { x: number; y: number; fill: string; wait: 
 
 function Delhi() {
   return (
-    <Scene label="India Gate in Delhi in front of a rising marigold sun, with kites overhead and an auto-rickshaw driving past">
+    <Scene
+      label="India Gate in Delhi in front of a rising marigold sun, with kites overhead and an auto-rickshaw driving past"
+      labelJa="昇る朝日を背にしたデリーのインド門。空には凧が揚がり、手前をオートリキシャが走り抜ける"
+    >
       <rect width="1200" height="560" fill={DELHI.sky} />
       <circle className="jy-sunrise" cx="600" cy="292" r="214" fill={DELHI.sun} />
 
@@ -120,7 +125,10 @@ function Palm({ x, y, height, lean, size = 1, wait = 0 }: {
 
 function Goa() {
   return (
-    <Scene label="A quiet beach in Goa on a summer day, with palms around a curve of warm sand, gentle waves and a small sailboat in the bay">
+    <Scene
+      label="A quiet beach in Goa on a summer day, with palms around a curve of warm sand, gentle waves and a small sailboat in the bay"
+      labelJa="夏のゴアの静かな浜辺。弧を描く砂浜にヤシの木が並び、穏やかな波の向こうに小さなヨットが浮かぶ"
+    >
       <defs>
         <linearGradient id="jy-goa-sky" x1="0" y1="0" x2="0" y2="1">
           <stop stopColor={GOA.sky} /><stop offset="1" stopColor={GOA.haze} />
@@ -237,7 +245,10 @@ function Tulip({ x, y, size, fill, wait }: { x: number; y: number; size: number;
 
 function Netherlands() {
   return (
-    <Scene label="A Dutch windmill with turning sails between canal houses, with rows of tulips in front">
+    <Scene
+      label="A Dutch windmill with turning sails between canal houses, with rows of tulips in front"
+      labelJa="運河沿いの家々の間で羽根を回すオランダの風車。手前にはチューリップの列が広がる"
+    >
       <rect width="1200" height="560" fill={DUTCH.sky} />
       <circle cx="600" cy="206" r="188" fill={DUTCH.sun} />
       <g fill={PAPER}>
@@ -298,7 +309,10 @@ const SKYLINE: [number, number, number][] = [
 
 function UnitedStates() {
   return (
-    <Scene label="The Statue of Liberty in front of a pale moon, with a lit torch, the New York skyline and a ferry crossing the harbour">
+    <Scene
+      label="The Statue of Liberty in front of a pale moon, with a lit torch, the New York skyline and a ferry crossing the harbour"
+      labelJa="淡い月を背に、灯のともるたいまつを掲げる自由の女神。ニューヨークの街並みを背景に、フェリーが港を横切る"
+    >
       <rect width="1200" height="560" fill={HARBOUR.sky} />
       {[[70, 70], [170, 150], [290, 60], [370, 130], [830, 62], [910, 140], [1020, 80], [1130, 170]].map(([x, y], i) => (
         <path className="jy-star" key={x} d={`M${x} ${y - 9}l2.5 6.5l6.5 2.5l-6.5 2.5l-2.5 6.5l-2.5-6.5l-6.5-2.5l6.5-2.5z`} fill={PAPER} style={delay(-i * 0.6)} />
@@ -390,7 +404,10 @@ function Blossom({ x, y, r, turn = 0 }: { x: number; y: number; r: number; turn?
 
 function Tokyo() {
   return (
-    <Scene label="A five-storey pagoda in front of a pale sun in Tokyo, with Skytree behind, falling cherry blossom and a train arriving">
+    <Scene
+      label="A five-storey pagoda in front of a pale sun in Tokyo, with Skytree behind, falling cherry blossom and a train arriving"
+      labelJa="淡い太陽を背にした東京の五重塔。奥にスカイツリーがそびえ、桜の花びらが舞うなか列車が到着する"
+    >
       <rect width="1200" height="560" fill={TOKYO.sky} />
       <circle cx="600" cy="252" r="218" fill={PAPER} />
       <g fill={TOKYO.city}>
@@ -469,12 +486,26 @@ const STOPS: Stop[] = [
   { id: 'tokyo', name: 'Tokyo', ja: '東京', x: 91, y: 68, kind: 'Remote, then in person', title: 'Otsuka Shokai', text: 'My first project was a sales chatbot during a remote research internship. I moved to Tokyo and joined Otsuka Shokai full time in October 2023.', Art: Tokyo },
 ];
 
+type StopCopy = Pick<Stop, 'name' | 'kind' | 'title' | 'text'>;
+
+/** Names double as map labels, so they stay short enough for a 320px screen. */
+const JAPANESE: Record<string, StopCopy> = {
+  delhi: { name: 'デリー', kind: '現地', title: '旅の始まり、デリー', text: '大学進学を機にデリーを離れ、インド西海岸へ。次の停車駅はゴアです。' },
+  goa: { name: 'ゴア', kind: '現地', title: 'AIと出会った場所', text: 'インド工科大学ゴア校（IIT Goa）で学ぶかたわら、機械学習を独学し、記事を書き始めました。' },
+  netherlands: { name: 'オランダ', kind: 'リモート', title: 'CrawlQ.aiでのインターンシップ', text: 'オランダのCrawlQ.aiのチームにリモートで参加し、画像生成AIを使ってさまざまなブランドの広告を制作しました。' },
+  us: { name: '米国', kind: 'リモート', title: 'MarkTechPostでの執筆', text: 'フリーランスとしてMarkTechPostに寄稿し、ツリーブースティングから音声合成まで、機械学習に関する記事を執筆しました。' },
+  denmark: { name: 'デンマーク', kind: 'リモート', title: '2021.AIでのテクニカルライティング', text: '2023年5月から2024年1月まで、フリーランスのテクニカルライターとして、デンマークの2021.AIのチームとリモートで仕事をしました。' },
+  tokyo: { name: '東京', kind: 'リモートから現地へ', title: '大塚商会', text: '最初に手がけたのは、リモートでの研究インターンシップ中に取り組んだ営業向けチャットボットです。その後東京へ移り、2023年10月に大塚商会へ正社員として入社しました。' },
+};
+
 const LAST = STOPS.length - 1;
 const REMOTE_LINE = STOPS.slice(1);
 /** Where the message marker sits on the remote line; it waits at Goa until needed. */
 const remoteIndex = (stop: number) => Math.max(0, stop - 1);
 
 export default function Journey() {
+  const ja = useJapanese();
+  const copy = (stop: Stop): StopCopy => (ja ? JAPANESE[stop.id] : stop);
   const section = useRef<HTMLElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const inView = useInView(section, { amount: 0.1 });
@@ -529,31 +560,36 @@ export default function Journey() {
       ref={section}
       id="folio-journey"
       className="page journey"
+      lang={ja ? 'ja' : 'en'}
       aria-labelledby="folio-journey-h"
       data-live={inView && !paused}
       data-back={at < from}
     >
       <header className="section-head">
-        <h2 id="folio-journey-h">Journey</h2>
-        <span className="tategaki" lang="ja" aria-hidden="true">旅路</span>
+        <h2 id="folio-journey-h">{ja ? '旅路' : 'Journey'}</h2>
+        {!ja && <span className="tategaki" lang="ja" aria-hidden="true">旅路</span>}
       </header>
 
       <div className="jy-bar">
-        <ul className="jy-key" aria-label="Map key">
-          <li><i aria-hidden="true" />I went there</li>
-          <li><i className="jy-dash" aria-hidden="true" />I worked remotely</li>
+        <ul className="jy-key" aria-label={ja ? '路線図の凡例' : 'Map key'}>
+          <li><i aria-hidden="true" />{ja ? '現地で過ごした場所' : 'I went there'}</li>
+          <li><i className="jy-dash" aria-hidden="true" />{ja ? 'リモートで働いた場所' : 'I worked remotely'}</li>
         </ul>
         <div className="jy-controls">
-          <button type="button" onClick={ride}>{riding ? 'Stop the ride' : at === LAST ? 'Ride again' : 'Ride the line'}</button>
+          <button type="button" onClick={ride}>
+            {riding ? (ja ? '途中で止まる' : 'Stop the ride')
+              : at === LAST ? (ja ? 'もう一度乗る' : 'Ride again')
+                : (ja ? '電車で巡る' : 'Ride the line')}
+          </button>
           {!reduced && (
             <button type="button" onClick={() => { setPaused(!paused); setRiding(false); }}>
-              {paused ? 'Resume motion' : 'Pause motion'}
+              {paused ? (ja ? '動きを再開' : 'Resume motion') : (ja ? '動きを止める' : 'Pause motion')}
             </button>
           )}
         </div>
       </div>
 
-      <div className="jy-map" role="tablist" aria-label="Stops on my journey" onKeyDown={onKeyDown}>
+      <div className="jy-map" role="tablist" aria-label={ja ? '旅路の停車駅' : 'Stops on my journey'} onKeyDown={onKeyDown}>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path className={current.remote || at === LAST ? 'jy-remote is-busy' : 'jy-remote'} d={`M${REMOTE_LINE.map((s) => `${s.x} ${s.y}`).join('L')}`} />
           <path className="jy-main" d={`M${STOPS[0].x} ${STOPS[0].y}H${STOPS[LAST].x}`} />
@@ -567,13 +603,13 @@ export default function Journey() {
             id={`jy-tab-${stop.id}`}
             aria-controls={`jy-panel-${stop.id}`}
             aria-selected={i === at}
-            aria-label={`${stop.name}, ${stop.kind.toLowerCase()}`}
+            aria-label={ja ? `${copy(stop).name}、${copy(stop).kind}` : `${stop.name}, ${stop.kind.toLowerCase()}`}
             tabIndex={i === at ? 0 : -1}
             className={stop.remote ? 'jy-stop jy-stop-remote' : 'jy-stop'}
             style={{ left: `${stop.x}%`, top: `${stop.y}%` }}
             onClick={() => pick(i)}
           >
-            <span className="jy-dot" /><span className="jy-name">{stop.name}</span>
+            <span className="jy-dot" /><span className="jy-name">{copy(stop).name}</span>
           </button>
         ))}
         <span className="jy-train" aria-hidden="true" style={{ left: `${trainStop.x}%`, top: `${trainStop.y}%` }}>
@@ -616,12 +652,12 @@ export default function Journey() {
             <div className="jy-window-frame">
               <stop.Art />
             </div>
-            <span className={`jy-sign jy-sign-${stop.id}`} lang="ja" aria-hidden="true">{stop.ja}</span>
+            {!ja && <span className={`jy-sign jy-sign-${stop.id}`} lang="ja" aria-hidden="true">{stop.ja}</span>}
             <div className="jy-copy">
-              <h3>{stop.name}<span className="subtitle">{stop.kind}</span></h3>
+              <h3>{copy(stop).name}<span className="subtitle">{copy(stop).kind}</span></h3>
               <div>
-                <p className="jy-title">{stop.title}</p>
-                <p>{stop.text}</p>
+                <p className="jy-title">{copy(stop).title}</p>
+                <p>{copy(stop).text}</p>
               </div>
             </div>
           </div>

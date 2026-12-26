@@ -192,3 +192,45 @@
 @media (max-width: 430px), (min-width: 761px) and (max-width: 1000px) {
   .folio nav { display: grid; grid-template-columns: repeat(3, max-content); justify-content: space-between; font-size: 1rem; }
 }
+
+/* Language switch and Japanese typesetting */
+.folio .cover-toolbar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.folio .cover-toolbar nav { gap: .1rem clamp(.6rem, 1.3vw, 1.4rem); font-size: 1rem; }
+.folio .language-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  flex: none;
+  min-height: 44px;
+  padding: .4rem .85rem;
+  border: 1px solid var(--accent);
+  border-radius: 2rem;
+  color: var(--accent);
+  background: var(--paper);
+  font: 600 .875rem/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+.folio .language-switch:hover { background: #d4eee5; }
+.folio .language-switch:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.folio:lang(ja) { line-break: strict; overflow-wrap: anywhere; }
+.folio:lang(ja) :is(h2,h3) { line-height: 1.25; letter-spacing: 0; }
+.folio:lang(ja) :is(.subtitle, .job-meta p, .tech, .replay) { font-style: normal; }
+.folio:lang(ja) .bio { font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.8; max-width: 28em; }
+.folio:lang(ja) .chapter { line-height: 1.8; }
+.folio:lang(ja) .role { font-size: 1rem; }
+.folio:lang(ja) .cover-toolbar nav { font-size: .9rem; }
+@media (max-width: 600px), (min-width: 761px) and (max-width: 1199px) {
+  .folio .cover-toolbar nav { display: grid; grid-template-columns: repeat(3, max-content); flex: 1; max-width: 21rem; justify-content: space-between; }
+  .folio .cover-toolbar nav a { padding: .45rem 0; }
+}
+@media (max-width: 410px) {
+  .folio .cover-toolbar nav { font-size: .86rem; gap: 0 .45rem; }
+  .folio:lang(ja) .cover-toolbar nav { font-size: .8rem; }
+  .folio .language-switch { padding-inline: .55rem; }
+  .folio:lang(ja) .jy-name { font-size: .8rem; padding-inline: .1rem; }
+}
+@media (max-width: 360px) {
+  .folio .language-switch svg { display: none; }
+  .folio .cover-toolbar nav { font-size: .8rem; }
+}

@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { useJapanese } from '../language';
 import './Denmark.css';
 
 /* Nyhavn in summer. The flag and two of the boats sit within x 300-900, which survives the mobile crop. */
@@ -94,9 +95,12 @@ function Parasol({ x, fill }: { x: number; fill: string }) {
 }
 
 export default function Denmark() {
+  const ja = useJapanese();
   return (
     <svg className="jy-art" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" role="img"
-      aria-label="Nyhavn in Copenhagen on a summer day, with pastel townhouses along the quay, a Danish flag flying and sailboats bobbing on the canal">
+      aria-label={ja
+        ? '夏のコペンハーゲン、ニューハウン。運河沿いに淡い色の家々が並び、デンマーク国旗がはためくなか、ヨットが水面に揺れている'
+        : 'Nyhavn in Copenhagen on a summer day, with pastel townhouses along the quay, a Danish flag flying and sailboats bobbing on the canal'}>
       <defs>
         <linearGradient id="jy-dk-sky" x1="0" y1="0" x2="0" y2="1">
           <stop stopColor={C.sky} /><stop offset="1" stopColor={C.haze} />

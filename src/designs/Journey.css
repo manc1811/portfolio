@@ -60,6 +60,15 @@
   .journey .jy-copy { grid-template-columns: minmax(0, 1fr); padding-right: 2.25rem; }
 }
 
+/* Japanese: no vertical signs to make room for, and lines break between phrases */
+.journey:lang(ja) :is(.jy-copy, .jy-key, .jy-controls) { line-break: strict; word-break: auto-phrase; }
+.folio .journey:lang(ja) h3 { line-height: 1.15; }
+.folio .journey:lang(ja) .subtitle { font-style: normal; }
+.folio .journey:lang(ja) .jy-title + p { max-width: 36em; line-height: 1.8; }
+@media (max-width: 760px) {
+  .journey:lang(ja) .jy-copy { padding-right: 0; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .journey .jy-train { transition: left 1.25s cubic-bezier(.6, 0, .2, 1); }
   .journey .jy-dot { transition: background-color .2s; }

@@ -1,3 +1,6 @@
+import { Languages } from 'lucide-react';
+import { JapaneseContext, useJapanese, useLanguageSwitch } from '../language';
+import { japaneseData } from '../data/japanese';
 import TechnicalWriting from './TechnicalWriting';
 import { useEffect, useRef } from 'react';
 import Journey from './Journey';
@@ -19,6 +22,13 @@ const SKILL_LABELS: Record<string, string> = {
   languages_tools: 'Languages & tools',
   infrastructure: 'Infrastructure',
   frontend_backend: 'Applications & data',
+};
+
+const JAPANESE_SKILLS: Record<string, string> = {
+  llm_ops: '言語モデル',
+  languages_tools: '開発言語・ツール',
+  infrastructure: 'インフラ',
+  frontend_backend: 'アプリケーション・データ',
 };
 
 const skillLabel = (key: string) =>
@@ -128,6 +138,7 @@ const NEAR_CITY = [
 ];
 
 function CoverArt() {
+  const ja = useJapanese();
   const ref = useEncore();
   return (
     <svg
@@ -136,7 +147,7 @@ function CoverArt() {
       viewBox="0 0 640 900"
       preserveAspectRatio="xMidYMid slice"
       role="img"
-      aria-label="Illustration of a lattice tower crossing a pale sun above Tokyo rooftops, with a train passing below"
+      aria-label={ja ? '淡い太陽を背景に東京タワーがそびえ、街を電車が走るイラスト' : 'Illustration of a lattice tower crossing a pale sun above Tokyo rooftops, with a train passing below'}
     >
       <defs>
         <linearGradient id="folio-sky" x2="0" y2="1">
@@ -364,17 +375,19 @@ function BridgeArt() {
   );
 }
 
-function Heading({ id, children, ja }: { id: string; children: string; ja: string }) {
+function Heading({ id, children, ja, sign = ja }: { id: string; children: string; ja: string; sign?: string }) {
+  const japanese = useJapanese();
   return (
     <header className="section-head">
-      <h2 id={id}>{children}</h2>
-      <span className="tategaki" lang="ja" aria-hidden="true">{ja}</span>
+      <h2 id={id}>{japanese ? ja : children}</h2>
+      {!japanese && <span className="tategaki" lang="ja" aria-hidden="true">{sign}</span>}
     </header>
   );
 }
 
 export default function Folio() {
-  const { profile, projects, experience, skills, education } = portfolioData;
+  const { ja, toggle } = useLanguageSwitch();
+  const { profile, projects, experience, skills, education } = ja ? japaneseData : portfolioData;
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!main.current) return;
@@ -397,135 +410,143 @@ export default function Folio() {
   const longest = Math.max(...names.map((n) => n.length), 5);
 
   return (
-    <div className="folio">
-      <a className="skip" href="#folio-main">Skip to content</a>
+    <JapaneseContext.Provider value={ja}>
+      <div className="folio" lang={ja ? 'ja' : 'en'}>
+        <a className="skip" href="#folio-main">{ja ? '本文へ移動' : 'Skip to content'}</a>
 
-      <header className="cover">
-        <div className="cover-copy">
-          <nav aria-label="Main navigation">
-            <a href="#folio-journey">Journey</a>
-            <a href="#folio-work">Projects</a>
-            <a href="#folio-experience">Experience</a>
-            <a href="#folio-skills">Skills</a>
-            <a href={writing.blog.url}>Blog <span aria-hidden="true">↗</span></a>
-            <a href="#folio-contact">Contact</a>
-          </nav>
-          <h1 style={{ '--len': longest } as CSSProperties}>
-            {names.map((name, i) => <span key={i}>{name}{i < names.length - 1 ? ' ' : ''}</span>)}
-          </h1>
-          <div className="cover-intro">
-            <p className="role">{profile.role}<br />{profile.location}</p>
-            <div>
-              <p className="bio">{profile.bio}</p>
-              <a className="resume" href={profile.resumeLink} target="_blank" rel="noreferrer">Read the résumé</a>
+        <header className="cover">
+          <div className="cover-copy">
+            <div className="cover-toolbar">
+              <nav aria-label={ja ? 'メインナビゲーション' : 'Main navigation'}>
+                <a href="#folio-journey">{ja ? '歩み' : 'Journey'}</a>
+                <a href="#folio-work">{ja ? '制作実績' : 'Projects'}</a>
+                <a href="#folio-experience">{ja ? '職歴' : 'Experience'}</a>
+                <a href="#folio-skills">{ja ? 'スキル' : 'Skills'}</a>
+                <a href={writing.blog.url}>{ja ? 'ブログ' : 'Blog'} <span aria-hidden="true">↗</span></a>
+                <a href="#folio-contact">{ja ? '連絡先' : 'Contact'}</a>
+              </nav>
+              <button className="language-switch" type="button" onClick={toggle} lang={ja ? 'en' : 'ja'}>
+                <Languages aria-hidden="true" size={17} />
+                {ja ? 'English' : '日本語'}
+              </button>
+            </div>
+            <h1 style={{ '--len': longest } as CSSProperties}>
+              {names.map((name, i) => <span key={i}>{name}{i < names.length - 1 ? ' ' : ''}</span>)}
+            </h1>
+            <div className="cover-intro">
+              <p className="role">{profile.role}<br />{profile.location}</p>
+              <div>
+                <p className="bio">{profile.bio}</p>
+                <a className="resume" href={profile.resumeLink} target="_blank" rel="noreferrer">{ja ? '英文レジュメを見る' : 'Read the résumé'}</a>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="cover-print">
-          <CoverArt />
-          <button type="button" className="replay" aria-label="Animate Tokyo skyline">
-            <span aria-hidden="true">↻</span> Animate
-          </button>
-        </div>
-      </header>
+          <div className="cover-print">
+            <CoverArt />
+            <button type="button" className="replay" aria-label={ja ? '東京の街並みを再生' : 'Animate Tokyo skyline'}>
+              <span aria-hidden="true">↻</span> {ja ? '再生' : 'Animate'}
+            </button>
+          </div>
+        </header>
 
-      <main ref={main} id="folio-main" tabIndex={-1}>
-        <Journey />
-        <section id="folio-work" className="page" aria-labelledby="folio-work-h">
-          <Heading id="folio-work-h" ja="作品">Projects</Heading>
-          {projects.map((project, i) => {
-            const [title, ...rest] = project.title.split(/\s+[—–]\s+/);
-            const Plate = PLATES[i % PLATES.length];
-            return (
-              <article className="project" key={`${project.title}-${i}`}>
-                <div className="plate">
-                  <Plate />
-                  <button type="button" className="replay" aria-label={`Animate illustration for ${title}`}>
-                    <span aria-hidden="true">↻</span> Animate
-                  </button>
+        <main ref={main} id="folio-main" tabIndex={-1}>
+          <Journey />
+          <section id="folio-work" className="page" aria-labelledby="folio-work-h">
+            <Heading id="folio-work-h" ja="制作実績" sign="作品">Projects</Heading>
+            {projects.map((project, i) => {
+              const [title, ...rest] = project.title.split(/\s+[—–]\s+/);
+              const Plate = PLATES[i % PLATES.length];
+              return (
+                <article className="project" key={`${project.title}-${i}`}>
+                  <div className="plate">
+                    <Plate />
+                    <button type="button" className="replay" aria-label={ja ? `${title}のイラストを再生` : `Animate illustration for ${title}`}>
+                      <span aria-hidden="true">↻</span> {ja ? '再生' : 'Animate'}
+                    </button>
+                  </div>
+                  <div className="project-copy">
+                    <h3>{title}{rest.length > 0 && <span className="subtitle">{rest.join(' — ')}</span>}</h3>
+                    <p>{project.description}</p>
+                    <ul className="tech" aria-label={ja ? '使用技術' : 'Technologies'}>
+                      {project.tech.map((t) => <li key={t}>{t}</li>)}
+                    </ul>
+                    {project.link && (
+                      <a href={toUrl(project.link)} target="_blank" rel="noreferrer" aria-label={ja ? `プロジェクトを見る — ${title}` : `View project — ${title}`}>{ja ? 'プロジェクトを見る' : 'View project'}</a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </section>
+
+          <section id="folio-experience" className="page chapter" aria-labelledby="folio-experience-h">
+            <Heading id="folio-experience-h" ja="職歴">Experience</Heading>
+            {experience.map((job, i) => (
+              <article className="job" key={portfolioData.experience[i].period}>
+                <div className="job-meta">
+                  <p>{toRange(job.period)}</p>
+                  <p>{job.location}</p>
+                  <Postmark location={portfolioData.experience[i].location} />
                 </div>
-                <div className="project-copy">
-                  <h3>{title}{rest.length > 0 && <span className="subtitle">{rest.join(' — ')}</span>}</h3>
-                  <p>{project.description}</p>
-                  <ul className="tech" aria-label="Technologies">
-                    {project.tech.map((t) => <li key={t}>{t}</li>)}
+                <div>
+                  <h3>{job.company}<span className="subtitle">{job.role}</span></h3>
+                  <ul className="highlights">
+                    {job.highlights.map((h, n) => (
+                      <li key={n}>
+                        {job.topics?.[n] && <h4><span aria-hidden="true">0{n + 1}</span>{job.topics[n]}</h4>}
+                        {h}
+                      </li>
+                    ))}
                   </ul>
-                  {project.link && (
-                    <a href={toUrl(project.link)} target="_blank" rel="noreferrer" aria-label={`View project — ${title}`}>View project</a>
-                  )}
                 </div>
               </article>
-            );
-          })}
-        </section>
+            ))}
+            <div className="writing-layout">
+              <PressPrint />
+              <TechnicalWriting />
+            </div>
+          </section>
 
-        <section id="folio-experience" className="page chapter" aria-labelledby="folio-experience-h">
-          <Heading id="folio-experience-h" ja="職歴">Experience</Heading>
-          {experience.map((job, i) => (
-            <article className="job" key={`${job.company}-${job.period}-${i}`}>
-              <div className="job-meta">
-                <p>{toRange(job.period)}</p>
-                <p>{job.location}</p>
-                <Postmark location={job.location} />
+          <section id="folio-skills" className="skills chapter" aria-labelledby="folio-skills-h">
+            <div className="page">
+              <Heading id="folio-skills-h" ja="スキル" sign="技能">Skills</Heading>
+              <div className="skill-groups">
+                {(Object.entries(skills) as [string, string[]][]).map(([key, items]) => (
+                  <div className="skill-group" key={key}>
+                    <h3>{ja ? JAPANESE_SKILLS[key] : skillLabel(key)}</h3>
+                    <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+                  </div>
+                ))}
               </div>
+            </div>
+          </section>
+
+          <section id="folio-education" className="page education chapter" aria-labelledby="folio-education-h">
+            <Heading id="folio-education-h" ja="学歴">Education</Heading>
+            <div className="school">
+              <CoastPrint />
               <div>
-                <h3>{job.company}<span className="subtitle">{job.role}</span></h3>
-                <ul className="highlights">
-                  {job.highlights.map((h, n) => (
-                    <li key={n}>
-                      {job.topics?.[n] && <h4><span aria-hidden="true">0{n + 1}</span>{job.topics[n]}</h4>}
-                      {h}
-                    </li>
-                  ))}
-                </ul>
+                <h3>{education.institution}</h3>
+                <p>{education.degree} · {toRange(education.period)}</p>
               </div>
-            </article>
-          ))}
-          <div className="writing-layout">
-            <PressPrint />
-            <TechnicalWriting />
-          </div>
-        </section>
+            </div>
+          </section>
+        </main>
 
-        <section id="folio-skills" className="skills chapter" aria-labelledby="folio-skills-h">
+        <footer className="chapter" id="folio-contact" aria-labelledby="folio-contact-h">
           <div className="page">
-            <Heading id="folio-skills-h" ja="技能">Skills</Heading>
-            <div className="skill-groups">
-              {(Object.entries(skills) as [string, string[]][]).map(([key, items]) => (
-                <div className="skill-group" key={key}>
-                  <h3>{skillLabel(key)}</h3>
-                  <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
-                </div>
-              ))}
-            </div>
+            <Heading id="folio-contact-h" ja="連絡先">Contact</Heading>
+            <a className="email" href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
+            <ul className="contacts">
+              <li><span>GitHub</span><a href={toUrl(profile.contact.github)} target="_blank" rel="noreferrer">{toText(profile.contact.github)}</a></li>
+              <li><span>LinkedIn</span><a href={toUrl(profile.contact.linkedin)} target="_blank" rel="noreferrer">{toText(profile.contact.linkedin)}</a></li>
+              <li><span>Substack</span><a href={writing.blog.url}>{writing.blog.name}</a></li>
+              <li><span>{ja ? 'レジュメ' : 'Résumé'}</span><a href={profile.resumeLink} target="_blank" rel="noreferrer">{ja ? '英語版PDFを開く' : 'Open document'}</a></li>
+            </ul>
           </div>
-        </section>
-
-        <section id="folio-education" className="page education chapter" aria-labelledby="folio-education-h">
-          <Heading id="folio-education-h" ja="学歴">Education</Heading>
-          <div className="school">
-            <CoastPrint />
-            <div>
-              <h3>{education.institution}</h3>
-              <p>{education.degree} · {toRange(education.period)}</p>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="chapter" id="folio-contact" aria-labelledby="folio-contact-h">
-        <div className="page">
-          <Heading id="folio-contact-h" ja="連絡先">Contact</Heading>
-          <a className="email" href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
-          <ul className="contacts">
-            <li><span>GitHub</span><a href={toUrl(profile.contact.github)} target="_blank" rel="noreferrer">{toText(profile.contact.github)}</a></li>
-            <li><span>LinkedIn</span><a href={toUrl(profile.contact.linkedin)} target="_blank" rel="noreferrer">{toText(profile.contact.linkedin)}</a></li>
-            <li><span>Substack</span><a href={writing.blog.url}>{writing.blog.name}</a></li>
-            <li><span>Résumé</span><a href={profile.resumeLink} target="_blank" rel="noreferrer">Open document</a></li>
-          </ul>
-        </div>
-        <BridgeArt />
-      </footer>
-    </div>
+          <BridgeArt />
+        </footer>
+      </div>
+    </JapaneseContext.Provider>
   );
 }
