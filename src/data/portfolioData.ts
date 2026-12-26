@@ -60,7 +60,7 @@ export const portfolioData: PortfolioData = {
       github: "github.com/manc1811",
       linkedin: "linkedin.com/in/mansi-rawat"
     },
-    bio: "I taught myself AI while studying in Goa, then moved to Tokyo. Today I train Japanese language models and build assistants used by 10,000+ people.",
+    bio: "I left IIT Goa with a degree and a dream. The dream, apparently, was to teach computers Japanese. Now I’m in Tokyo building AI assistants for 10,000+ people.",
     resumeLink: "./Mansi_Rawat_Resume.pdf"
   },
   skills: {

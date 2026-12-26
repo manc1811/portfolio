@@ -9,7 +9,7 @@ export const japaneseData: PortfolioData = {
     name: 'Mansi Rawat',
     role: 'AIエンジニア',
     location: '東京',
-    bio: 'ゴアでの学生時代にAIを独学し、その後東京へ移りました。現在は日本語の大規模言語モデルを学習させ、1万人以上が使うAIアシスタントを開発しています。',
+    bio: 'インド工科大学ゴア校（IIT Goa）を卒業したとき、手にしていたのは学位と夢。夢は……どうやら、コンピューターに日本語を教えることだったようです。今は東京で、1万人以上が使うAIアシスタントを開発しています。',
   },
   skills: {
     ...portfolioData.skills,
