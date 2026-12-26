@@ -183,7 +183,7 @@ export default function Studio() {
           <p className="studio-role">{profile.role}</p>
           <div>
             <p>{profile.bio}</p>
-            <a className="studio-button" href={toUrl(profile.resumeLink)} target="_blank" rel="noreferrer">
+            <a className="studio-button" href={profile.resumeLink} target="_blank" rel="noreferrer">
               Résumé <span aria-hidden="true">↗</span>
               <span className="studio-sr"> (opens in a new tab)</span>
             </a>
@@ -260,7 +260,7 @@ export default function Studio() {
           <a href={`mailto:${email}`}><span>Email</span>{email}</a>
           <a href={toUrl(github)} target="_blank" rel="noreferrer"><span>GitHub</span>{bare(github)}</a>
           <a href={toUrl(linkedin)} target="_blank" rel="noreferrer"><span>LinkedIn</span>{bare(linkedin)}</a>
-          <a href={toUrl(profile.resumeLink)} target="_blank" rel="noreferrer"><span>Résumé</span>Open document ↗</a>
+          <a href={profile.resumeLink} target="_blank" rel="noreferrer"><span>Résumé</span>Open document ↗</a>
         </address>
       </footer>
     </div>

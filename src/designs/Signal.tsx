@@ -295,7 +295,7 @@ export default function Signal() {
         <div className="intro">
           <p>{profile.bio}</p>
           <div className="actions">
-            <a className="button" href={toUrl(profile.resumeLink)} target="_blank" rel="noreferrer">
+            <a className="button" href={profile.resumeLink} target="_blank" rel="noreferrer">
               View résumé<NewTab />
             </a>
             <a className="text-link" href={`mailto:${profile.contact.email}`}>Email me</a>
@@ -377,7 +377,7 @@ export default function Signal() {
         <ul>
           <li><a className="text-link" href={toUrl(profile.contact.github)} target="_blank" rel="noreferrer">GitHub<NewTab /></a></li>
           <li><a className="text-link" href={toUrl(profile.contact.linkedin)} target="_blank" rel="noreferrer">LinkedIn<NewTab /></a></li>
-          <li><a className="text-link" href={toUrl(profile.resumeLink)} target="_blank" rel="noreferrer">Résumé<NewTab /></a></li>
+          <li><a className="text-link" href={profile.resumeLink} target="_blank" rel="noreferrer">Résumé<NewTab /></a></li>
         </ul>
       </footer>
     </div>

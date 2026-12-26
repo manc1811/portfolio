@@ -417,7 +417,7 @@ export default function Folio() {
             <p className="role">{profile.role}<br />{profile.location}</p>
             <div>
               <p className="bio">{profile.bio}</p>
-              <a className="resume" href={toUrl(profile.resumeLink)} target="_blank" rel="noreferrer">Read the résumé</a>
+              <a className="resume" href={profile.resumeLink} target="_blank" rel="noreferrer">Read the résumé</a>
             </div>
           </div>
         </div>
@@ -521,7 +521,7 @@ export default function Folio() {
             <li><span>GitHub</span><a href={toUrl(profile.contact.github)} target="_blank" rel="noreferrer">{toText(profile.contact.github)}</a></li>
             <li><span>LinkedIn</span><a href={toUrl(profile.contact.linkedin)} target="_blank" rel="noreferrer">{toText(profile.contact.linkedin)}</a></li>
             <li><span>Substack</span><a href={writing.blog.url}>{writing.blog.name}</a></li>
-            <li><span>Résumé</span><a href={toUrl(profile.resumeLink)} target="_blank" rel="noreferrer">Open document</a></li>
+            <li><span>Résumé</span><a href={profile.resumeLink} target="_blank" rel="noreferrer">Open document</a></li>
           </ul>
         </div>
         <BridgeArt />

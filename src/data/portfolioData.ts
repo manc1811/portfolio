@@ -61,7 +61,7 @@ export const portfolioData: PortfolioData = {
       linkedin: "linkedin.com/in/mansi-rawat"
     },
     bio: "I taught myself AI while studying in Goa, then moved to Tokyo. Today I train Japanese language models and build assistants used by 10,000+ people.",
-    resumeLink: "https://drive.google.com/file/d/1k5dz3TDPEh_LG6ZNxKmuZFWvf8QiwS80/view?usp=sharing"
+    resumeLink: "./Mansi_Rawat_Resume.pdf"
   },
   skills: {
     llm_ops: ["PyTorch", "Transformers", "Axolotl", "verl", "SFT", "DPO", "ORPO", "PPO", "DeepEval", "Langfuse"],
