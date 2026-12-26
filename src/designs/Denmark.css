@@ -1,0 +1,22 @@
+/* Denmark scene. Journey.css pauses everything inside .jy-art when the journey is not live. */
+.journey :is(.jy-dk-bob, .jy-dk-flag) { transform-box: view-box; transform-origin: 0 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey .is-on .jy-dk-bob { animation: jy-dk-bob 4.5s ease-in-out infinite alternate; }
+  .journey .is-on .jy-dk-flag { animation: jy-dk-flag 2.8s ease-in-out infinite alternate; }
+  .journey .is-on .jy-dk-cloud { animation: jy-dk-drift 24s ease-in-out infinite alternate; }
+  .journey .is-on .jy-dk-ripple { animation: jy-dk-drift 7s ease-in-out infinite alternate; }
+}
+
+@keyframes jy-dk-bob { from { transform: translateY(-2px) rotate(-1.3deg); } to { transform: translateY(3px) rotate(1.3deg); } }
+@keyframes jy-dk-flag { from { transform: skewY(-2deg) scaleX(.97); } to { transform: skewY(3deg) scaleX(1); } }
+@keyframes jy-dk-drift { from { transform: translateX(-12px); } to { transform: translateX(16px); } }
+
+/* Keep the vertical lettering clear of the roofs and windows. */
+@media (min-width: 761px) {
+  .journey .jy-sign-denmark {
+    background: var(--paper);
+    padding: .4em .18em;
+    border-bottom: .12em solid var(--accent);
+  }
+}

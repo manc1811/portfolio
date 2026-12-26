@@ -1,19 +1,27 @@
-import { TerminalHero } from './components/TerminalHero';
-import { ExperienceTimeline } from './components/ExperienceTimeline';
-import { TechStackGrid } from './components/TechStackGrid';
-import { Projects } from './components/Projects';
-import { Footer } from './components/Footer';
+import Folio from './designs/Folio'
+import Signal from './designs/Signal'
+import Studio from './designs/Studio'
 
-function App() {
+const designs = { Folio, Signal, Studio }
+const names = Object.keys(designs) as (keyof typeof designs)[]
+const query = new URLSearchParams(location.search)
+const selected = names.find(name => name.toLowerCase() === query.get('design')) ?? 'Folio'
+const Design = designs[selected]
+
+export default function App() {
   return (
-    <div className="min-h-screen bg-cyber-bg overflow-x-hidden">
-      <TerminalHero />
-      <TechStackGrid />
-      <ExperienceTimeline />
-      <Projects />
-      <Footer />
-    </div>
-  );
+    <>
+      {query.has('design') && (
+        <nav className="design-picker" aria-label="Compare portfolio designs">
+          {names.map(name => (
+            <a key={name} href={`?design=${name.toLowerCase()}`}
+              aria-current={name === selected ? 'page' : undefined}>
+              {name}
+            </a>
+          ))}
+        </nav>
+      )}
+      <Design />
+    </>
+  )
 }
-
-export default App;

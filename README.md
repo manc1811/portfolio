@@ -1,35 +1,9 @@
-# Portfolio website
+# Mansi Rawat’s portfolio
 
-A cyberpunk-themed portfolio website for me. Check it out https://manc-ai.vercel.app/
+React 19, TypeScript and Vite. Use Node 22.12+ and run `npm ci` followed by `npm run dev`.
 
-## Tech Stack
+Folio is the default in development and production. Open `?design=folio`, `?design=signal` or `?design=studio` to compare variants on a built site. Change the fallback in `src/App.tsx` to set the default.
 
-- **React 18** with TypeScript
-- **Vite** - Lightning-fast build tool
-- **Tailwind CSS** - Utility-first styling
-- **Framer Motion** - Smooth animations and transitions
-- **Lucide React** - Beautiful icon library
+All three designs read from `src/data/portfolioData.ts`. Their layouts and styles live in `src/designs`.
 
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+ installed
-- npm or yarn
-
-### Installation
-
-```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-```
-
+Run `npm run lint` and `npm run build` before publishing. The static site is written to `dist`.

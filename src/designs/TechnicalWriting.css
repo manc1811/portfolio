@@ -1,0 +1,15 @@
+.technical-writing {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule, var(--line, currentColor));
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.technical-writing > p { margin-top: .35rem; color: var(--soft, var(--muted, inherit)); }
+.technical-writing > ul { margin: .85rem 0; display: grid; gap: .55rem; }
+.technical-writing li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.technical-writing li > span:last-child { color: var(--soft, var(--muted, inherit)); }
+.technical-writing a { color: var(--accent, var(--mint, inherit)); }
+.technical-writing .current-blog { max-width: 66ch; margin: .85rem 0 1.3rem; }
+.technical-writing .current-blog p + p { margin-top: .5rem; }
+.technical-writing .current-blog a { text-decoration: underline; text-underline-offset: .2em; }

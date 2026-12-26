@@ -1,0 +1,121 @@
+
+.studio {
+  --blue: #0047e0;
+  --ink: #08090c;
+  --white: #fff;
+  --pale: #dfe8ff;
+  --pad: clamp(20px, 4vw, 64px);
+  background: var(--white);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, "Hiragino Sans", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  min-height: 100vh;
+}
+.studio h1, .studio h2, .studio h3, .studio p, .studio ul, .studio ol { margin: 0; padding: 0; }
+.studio ul, .studio ol { list-style: none; }
+.studio a { color: inherit; }
+.studio button { font: inherit; color: inherit; cursor: pointer; }
+.studio :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; box-shadow: 0 0 0 6px var(--white); }
+.studio section, .studio footer { scroll-margin-top: 0; }
+
+.studio .studio-skip { position: absolute; left: 12px; top: -100px; z-index: 5; background: var(--ink); color: var(--white); padding: 10px 16px; }
+.studio .studio-skip:focus { top: 12px; }
+.studio-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.studio-hero { padding: 0 var(--pad) var(--pad); }
+.studio-nav { display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 14px 0; border-bottom: 2px solid var(--ink); font-weight: 700; }
+.studio-nav span { margin-right: auto; }
+.studio-nav a, .studio-nav span { padding: 6px 0; }
+.studio-nav a { text-decoration: none; }
+.studio-nav a:hover { color: var(--blue); text-decoration: underline; }
+.studio h1 { font-size: clamp(3.6rem, 13.5vw, 13rem); line-height: .86; letter-spacing: -.065em; font-weight: 900; padding: clamp(36px, 6vw, 90px) 0; }
+.studio-intro { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: var(--pad); border-top: 2px solid var(--ink); padding-top: 24px; }
+.studio .studio-role { color: var(--blue); font-size: clamp(2rem, 3.6vw, 3.4rem); font-weight: 900; line-height: 1; letter-spacing: -.04em; }
+.studio-intro p + .studio-button { margin-top: 24px; }
+.studio-intro > div > p { font-size: 1.2rem; }
+
+.studio-emblem { display: grid; grid-template-columns: 1fr 1fr; align-self: start; max-width: 260px; width: 100%; justify-self: end; }
+.studio svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.studio-emblem svg { aspect-ratio: 1; color: var(--blue); transition: transform .5s; }
+.studio-emblem svg:nth-child(even) { color: var(--ink); }
+.studio-emblem:hover svg { transform: rotate(90deg); }
+
+.studio .studio-button { display: inline-flex; align-items: center; gap: 24px; min-height: 48px; padding: 10px 22px; background: var(--ink); color: var(--white); text-decoration: none; font-weight: 800; }
+.studio .studio-button:hover { background: var(--blue); }
+.studio .studio-blue .studio-button { background: var(--white); color: var(--blue); }
+.studio .studio-blue .studio-button:hover { background: var(--ink); color: var(--white); }
+
+.studio-section { padding: clamp(48px, 7vw, 104px) var(--pad); }
+.studio h2 { font-size: clamp(2.8rem, 8vw, 7rem); line-height: .95; letter-spacing: -.055em; font-weight: 900; margin-bottom: 40px; }
+.studio h2 span { font-size: .3em; letter-spacing: 0; vertical-align: top; }
+.studio h3 { font-size: clamp(1.5rem, 2.6vw, 2.4rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 900; }
+.studio-blue { background: var(--blue); color: var(--white); }
+.studio .studio-blue :focus-visible { outline-color: var(--white); box-shadow: 0 0 0 6px var(--ink); }
+
+.studio-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 2px; background: var(--white); border: 2px solid var(--white); }
+.studio .studio-tabs button { display: flex; gap: 14px; align-items: baseline; text-align: left; border: 0; border-radius: 0; background: var(--blue); color: var(--white); padding: 18px; font-weight: 800; line-height: 1.25; }
+.studio .studio-tabs button:hover { background: var(--ink); }
+.studio .studio-tabs button[aria-selected="true"] { background: var(--white); color: var(--blue); }
+.studio .studio-tabs button:focus-visible { outline-offset: -6px; outline-color: currentColor; box-shadow: none; }
+.studio-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--pad); padding-top: 40px; }
+.studio-play { width: 100%; max-width: 580px; }
+.studio-board { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--white); border: 2px solid var(--white); gap: 2px; }
+.studio .studio-tile { aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; }
+.studio .studio-tile:focus-visible { position: relative; z-index: 1; outline: 5px solid var(--ink); outline-offset: -5px; box-shadow: none; }
+.studio-tile span { display: block; width: 100%; height: 100%; transition: transform .4s cubic-bezier(.3, 1.4, .5, 1); }
+.studio .studio-tone-0 { background: var(--white); color: var(--blue); }
+.studio .studio-tone-1 { background: var(--blue); color: var(--white); }
+.studio .studio-tone-2 { background: var(--pale); color: var(--ink); }
+.studio-cut { fill: var(--pale); }
+.studio-tone-2 .studio-cut { fill: var(--blue); }
+.studio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.studio-controls p { margin-right: auto; font-weight: 700; }
+.studio .studio-controls button { min-height: 44px; padding: 8px 18px; background: transparent; border: 2px solid var(--white); border-radius: 0; font-weight: 800; }
+.studio .studio-controls button:hover { background: var(--white); color: var(--blue); }
+.studio-detail > p { font-size: 1.2rem; margin: 20px 0; max-width: 62ch; }
+.studio .studio-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.studio-tags li { border: 1px solid; padding: 5px 12px; font-weight: 700; }
+
+.studio-jobs > li { display: grid; grid-template-columns: 1fr 2.4fr; gap: 20px var(--pad); border-top: 2px solid var(--ink); padding: 28px 0 40px; }
+.studio .studio-period { color: var(--blue); font-weight: 900; font-size: 1.2rem; }
+.studio .studio-job-role { font-weight: 800; font-size: 1.15rem; margin: 6px 0 18px; }
+.studio-jobs ul li { position: relative; padding-left: 26px; margin-top: 12px; max-width: 75ch; }
+.studio-jobs ul li::before { content: ""; position: absolute; left: 0; top: .45em; width: 10px; height: 10px; background: var(--blue); }
+
+.studio-skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 32px; }
+.studio-skills > div { border-top: 10px solid var(--blue); padding-top: 14px; }
+.studio .studio-skills h3 { font-size: 1.4rem; min-height: 2.2em; }
+.studio-skills li { border-bottom: 1px solid var(--ink); padding: 10px 0; }
+
+.studio-education { display: grid; grid-template-columns: 1fr 2.4fr; gap: var(--pad); border-top: 2px solid var(--ink); }
+.studio .studio-education h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin: 0; }
+.studio-education p { margin-top: 10px; font-size: 1.15rem; }
+
+.studio .studio-footer { padding-bottom: calc(clamp(48px, 7vw, 104px) + env(safe-area-inset-bottom, 0px)); }
+.studio address { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; font-style: normal; }
+.studio address a { display: flex; flex-direction: column; border-top: 2px solid var(--white); padding: 18px 0 28px; font-size: clamp(1.1rem, 2.2vw, 1.8rem); font-weight: 800; text-decoration: none; min-width: 0; overflow-wrap: anywhere; }
+.studio address a:hover { text-decoration: underline; }
+.studio address span { font-size: .9rem; }
+
+@media (max-width: 860px) {
+  .studio-intro { grid-template-columns: 1fr; }
+  .studio-emblem { display: none; }
+  .studio-panel, .studio-jobs > li, .studio-education { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .studio-nav span { width: 100%; }
+  .studio-nav { column-gap: 18px; }
+  .studio address { grid-template-columns: minmax(0, 1fr); }
+  .studio-controls p { width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.studio) { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.studio) { scroll-behavior: auto; }
+  .studio *, .studio *::before, .studio *::after { transition: none !important; animation: none !important; }
+  .studio-emblem:hover svg { transform: none; }
+}
+@media (min-width: 861px) { .studio-detail { grid-area: 1 / 2; } }

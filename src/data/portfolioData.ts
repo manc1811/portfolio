@@ -26,6 +26,7 @@ export interface Experience {
   location: string;
   period: string;
   highlights: string[];
+  topics?: string[];
 }
 
 export interface Project {
@@ -59,98 +60,65 @@ export const portfolioData: PortfolioData = {
       github: "github.com/manc1811",
       linkedin: "linkedin.com/in/mansi-rawat"
     },
-    bio: "AI Engineer specializing in fine-tuning open-source LLMs, building autonomous AI Agents, and optimizing inference on multi-node GPU clusters.",
+    bio: "I taught myself AI while studying in Goa, then moved to Tokyo. Today I train Japanese language models and build assistants used by 10,000+ people.",
     resumeLink: "https://drive.google.com/file/d/1k5dz3TDPEh_LG6ZNxKmuZFWvf8QiwS80/view?usp=sharing"
   },
   skills: {
-    llm_ops: [
-      "Fine-tuning (Axolotl, LLaMA-Factory)",
-      "RLHF (DPO, PPO, ORPO)",
-      "vLLM & Model Serving",
-      "DeepEval & LangFuse",
-      "Model Evaluation & Optimization",
-      "Hugging Face Transformers",
-      "LangChain / LangGraph",
-      "Multi-Agent Systems",
-      "RAG Pipelines"
-    ],
-    languages_tools: [
-      "Python",
-      "C++",
-      "SQL",
-      "Git & GitHub",
-      "Docker",
-      "Bash Scripting"
-    ],
-    infrastructure: [
-      "Linux Systems",
-      "Distributed Systems",
-      "Scalable Model Deployment",
-      "Multi-node GPU Clusters (H100/A6000)",
-      "CI/CD Pipelines",
-      "Data Structures & Algorithms"
-    ],
-    frontend_backend: [
-      "FastAPI",
-      "PostgreSQL",
-      "Elasticsearch",
-      "React",
-      "Node.js",
-      "TypeScript",
-      "Tool Use & Function Calling"
-    ]
+    llm_ops: ["PyTorch", "Transformers", "Axolotl", "verl", "SFT", "DPO", "ORPO", "PPO", "DeepEval", "Langfuse"],
+    languages_tools: ["Python", "C++", "SQL", "Git", "Linux", "Bash", "Docker"],
+    infrastructure: ["vLLM", "LiteLLM", "H100/H200 clusters", "Prometheus", "Loki", "Grafana"],
+    frontend_backend: ["FastAPI", "PostgreSQL", "Elasticsearch", "LangGraph", "MCP", "Whisper"]
   },
   experience: [
     {
       company: "Otsuka Shokai",
-      role: "AI Engineer",
+      role: "AI Engineer · Advanced AI Research Division",
       location: "Tokyo, Japan",
-      period: "Oct 2023 - Present",
+      period: "Oct 2023 – Present",
+      topics: ["Japanese language models", "Search agents", "Model serving", "Weekly evaluations", "Sales briefings", "Knowledge retrieval", "Live translation", "Sales coaching · in progress"],
       highlights: [
-        "Fine-tuned open-source LLMs on Japanese domain corpus using Axolotl (SFT, LoRA, QLoRA, DPO, PPO, ORPO), delivering domain-adapted assistants serving 3,000+ employees with improved QA precision.",
-        "Deployed and maintained 20+ models on multi-node H100/A6000 clusters via vLLM, optimizing tensor parallelism, KV-cache, and quantization for production-scale inference.",
-        "Automated evaluation workflows for MT-Bench-JA, TruthfulQA, and internal QA using DeepEval and LangFuse, enabling consistent weekly regression reviews.",
-        "Built RAG chatbots using LangChain and PostgreSQL, and contributed to real-time bilingual voice translation integrating Whisper, LLM translation, and OpenVoice TTS."
+        "I adapted 7B–72B Qwen, Swallow and Gemma models to Japanese company data. I used Axolotl for continued pretraining, supervised fine-tuning and preference optimization with DPO and ORPO.",
+        "I led reinforcement learning for a Qwen2.5-3B search agent using PPO. On Japanese retrieval tests, it beat basic RAG by 14.7 points in precision and 5.2 in F1 while passing about half as many documents.",
+        "I deployed and maintained 20+ models up to 122B parameters on H100 and H200 clusters. I tuned tensor parallelism, KV cache and quantization in vLLM behind a LiteLLM gateway.",
+        "For assistants serving 10,000+ employees, I built a weekly regression check using MT-Bench-JA, TruthfulQA and 198 in-house questions, scored with DeepEval and Langfuse.",
+        "I turned 22.8 million visit reports across 962,000 companies into pre-meeting briefs for 3,000+ salespeople. SQL computes the facts and each generated claim is checked against its source row.",
+        "I built a platform that turned 376,000 Teams threads into 170,000 curated Q&A pairs to replace around 60 chatbots. I also connected assistants to Elasticsearch through custom MCP tools.",
+        "I built real-time English–Japanese speech translation. Streaming Whisper transcribes speech, then a fine-tuned Qwen 8B model translates it one batch of sentences at a time.",
+        "I’m building an assistant that retrieves relevant passages from company speeches, drafts advice and checks its quality before a QLoRA-tuned Qwen2.5-32B model rewrites it in the speaker’s voice."
       ]
     },
     {
       company: "CrawlQ.ai",
-      role: "Software Intern",
+      role: "Generative AI Intern",
       location: "Netherlands (Remote)",
-      period: "Oct 2022 - Jan 2023",
-      highlights: [
-        "Researched and tested generative AI technologies such as DALL-E, Stable Diffusion, and Midjourney to create brand-specific advertising assets.",
-        "Created and refined prompt engineering strategies; collaborated with the team to build tailored image generation pipelines for multiple brands."
-      ]
+      period: "Oct 2022 – Jan 2023",
+      highlights: ["Built image generation pipelines for brand campaigns using DALL·E, Stable Diffusion and Midjourney."]
     },
     {
       company: "Otsuka Shokai",
       role: "AI Research Intern",
-      location: "Tokyo, Japan",
-      period: "June 2022 - July 2022",
-      highlights: [
-        "Developed a sales-focused NLP chatbot from scratch, implementing Intent Classification, Named Entity Recognition (NER), and Semantic Similarity Search using Transformers and BERT.",
-        "Trained and evaluated models on proprietary product data to improve accuracy and coverage, applying precision, recall, and F1-score metrics for iterative refinement."
-      ]
+      location: "Tokyo, Japan (Remote)",
+      period: "Jun 2022 – Jul 2022",
+      highlights: ["Built a sales chatbot with BERT to classify requests, identify product names and search by meaning."]
     }
   ],
   projects: [
     {
-      title: "Data-Augmentor Toolkit",
-      tech: ["Python", "LLMs", "Docker", "Azure", "Streamlit"],
-      description: "Developed a Python toolkit to transform Markdown notes into SFT/RLHF datasets using LLM-based validation and intelligent chunking. Architected a concurrent pipeline with specialized agents for QA Generation and ORPO data creation.",
+      title: "Toolwright",
+      tech: ["Python", "SQLite", "GRPO", "TRL"],
+      description: "A training environment for agents that answer questions in English and Japanese using SQL. A verifier checks answers against the database, with 42 tests for ways an agent could game the reward.",
+      link: "https://github.com/manc1811/toolwright"
+    },
+    {
+      title: "Data Augmentor",
+      tech: ["Python", "Docker", "Azure", "Streamlit"],
+      description: "Turns Japanese documents into training data. Concurrent agents generate and validate conversations, then introduce controlled errors to create preference pairs for DPO and ORPO.",
       link: "https://github.com/manc1811/data-augmentation-pipeline"
     },
     {
-      title: "ModelMesh — Adaptive LLM Routing",
-      tech: ["Python", "System Design", "LLMs", "Orchestration"],
-      description: "Built an intelligent query routing system that dynamically selects between high-capability and lightweight LLMs based on query complexity to optimize cost and latency.",
-      link: "https://github.com/manc1811/ModelMesh"
-    },
-    {
-      title: "Screen Translator — Real-time EN/JA Translation",
-      tech: ["Python", "PyQt6", "EasyOCR", "Qwen3-VL", "OpenAI API"],
-      description: "Built a real-time screen translation tool between English and Japanese. Captures screen content via OCR, translates using a Vision-Language Model, and displays results as transparent overlays or in a floating panel — with global hotkeys, batch translation, and caching for speed.",
+      title: "Screen Translator",
+      tech: ["Python", "PyQt6", "EasyOCR", "Qwen3-VL"],
+      description: "Translates Japanese and English directly on screen. A hotkey captures text and displays the translation in a transparent overlay without switching apps.",
       link: "https://github.com/manc1811/screen-translator"
     }
   ],
@@ -159,4 +127,20 @@ export const portfolioData: PortfolioData = {
     degree: "B.Tech, Mechanical Engineering",
     period: "2019 - 2023"
   }
+};
+
+export const writing = {
+  blog: {
+    name: "Attention Is All She Needs",
+    url: "https://payattentiongirl.substack.com/",
+    featured: {
+      title: "How big is your KV cache, actually?",
+      url: "https://payattentiongirl.substack.com/p/how-big-is-your-kv-cache-actually",
+    },
+  },
+  roles: [
+    { company: "2021.AI", role: "Technical Writer", period: "May 2023 – Jan 2024" },
+    { company: "MarkTechPost", role: "Technical Content Writer", period: "Jan 2022 – Nov 2022" },
+  ],
+  archive: "https://www.marktechpost.com/author/mansirawat/",
 };
